@@ -6,6 +6,8 @@
 
 *A Linux tool that drives a real WPS Presentation window: up to 20 on-screen cursors share one task pool and build the slides live, page by page, then play the slideshow.*
 
+> 本项目受 [yb2460/harness-anything](https://github.com/yb2460/harness-anything) 启发，基于 [timxx/pywpsrpc](https://github.com/timxx/pywpsrpc) 实现。详见[来源与致谢](#来源与致谢)。
+
 ## 它能做什么
 
 - **看得见的制作过程**：画图形、放图片、打字、填表格，都直接发生在 WPS 窗口里
@@ -84,6 +86,30 @@ s.finish('我的演示.pptx')
 - 在 Fedora 45、GNOME（Wayland）、WPS 12.1.2 上测试过，其他环境还没试
 - Linux 版 WPS 的渐变接口不起作用，这里用渐变图片填充代替
 - 每页的背景要先用纯色，程序靠它在窗口里找到页面的位置；背景图用 `background()` 加
+
+## 来源与致谢
+
+**思路来源**
+
+- [yb2460/harness-anything](https://github.com/yb2460/harness-anything)（MIT）：Windows 上用程序实时操控 WPS 的项目。“让 WPS 当场把 PPT 做出来”和“很多个鼠标同时工作”的想法来自它和它的演示视频。开发前阅读过它的 WPS 部分源码（`WPS/ppt-engine`）。它通过 Windows 的 COM 接口工作，不能直接在 Linux 上运行，所以本项目为 Linux 重新编写，没有复制它的代码。
+
+**运行时依赖**
+
+| 项目 | 用来做什么 | 许可 |
+|---|---|---|
+| [timxx/pywpsrpc](https://github.com/timxx/pywpsrpc) | 在 Linux 上调用 WPS，所有内容都经它写入 | MIT |
+| [python-xlib](https://github.com/python-xlib/python-xlib) | 画屏幕上的鼠标、找到 WPS 窗口 | LGPL-2.1 或更新 |
+| [Pillow](https://github.com/python-pillow/Pillow) | 处理图片和渐变 | MIT-CMU |
+| [WPS Office](https://www.wps.cn/product/wpslinux) | 被操作的软件本身，需自行安装 | 专有软件 |
+
+这些依赖由安装脚本从 PyPI 下载，本仓库不包含它们的代码。
+
+**本项目自己写的部分**：多鼠标的任务池和调度、鼠标的绘制与跟随、画布定位、独立配置的安装方式，以及《太阳系》演示。
+
+**素材**
+
+- 行星贴图：[Solar System Scope](https://www.solarsystemscope.com/textures/)，CC BY 4.0，基于 NASA 影像
+- 行星数据：参考 [NASA 行星资料表](https://nssdc.gsfc.nasa.gov/planetary/factsheet/)
 
 ## 许可
 
