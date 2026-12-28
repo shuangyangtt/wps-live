@@ -1,0 +1,25 @@
+#!/bin/bash
+# wps-live 启动器：用一份独立的 WPS 配置运行，不影响平时用的 WPS
+set -e
+R="${WPS_LIVE_ROOT:-$HOME/.local/share/wps-live}"; H="$R/home"; APP="$R/app"
+isolated() { env WPS_LIVE_USER_HOME="$HOME" HOME="$H" XDG_CONFIG_HOME="$H/.config" XDG_DATA_HOME="$H/.local/share" XDG_CACHE_HOME="$H/.cache" \
+             QT_QPA_PLATFORM=xcb PYTHONUNBUFFERED=1 PYTHONPATH="$APP${PYTHONPATH:+:$PYTHONPATH}" "$@"; }
+usage() { cat <<'T'
+用法：
+  wps-live demo [倒计时秒数] [输出.pptx]   做出《太阳系》并自动全屏放映（适合录屏）
+  wps-live run 脚本.py [参数…]             运行自己的脚本
+  wps-live setup                          第一次使用：打开 WPS，自己阅读并确认许可协议
+  wps-live doctor                         检查这台电脑能不能用
+T
+}
+[ -x "$R/venv/bin/python" ] || { echo "还没有安装，请先运行 install.sh" >&2; exit 1; }
+case "${1:-}" in
+  demo) shift; WAIT="${1:-5}"; OUT="${2:-$PWD/太阳系-$(date +%Y%m%d-%H%M%S).pptx}"; export WAIT
+        isolated "$R/venv/bin/python" "$APP/examples/solar_system.py" "$(realpath -m "$OUT")" "${@:3}" ;;
+  run)  shift; [ -f "${1:-}" ] || { usage; exit 2; }; isolated "$R/venv/bin/python" "$@" ;;
+  setup) isolated wpp ;;
+  doctor) isolated "$R/venv/bin/python" -m wpslive.doctor ;;
+  *.py) isolated "$R/venv/bin/python" "$@" ;;
+  -h|--help|help|'') usage ;;
+  *) usage; exit 2 ;;
+esac
