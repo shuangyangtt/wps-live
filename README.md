@@ -102,7 +102,7 @@ s.finish('我的演示.pptx')
 | [Pillow](https://github.com/python-pillow/Pillow) | 处理图片和渐变 | MIT-CMU |
 | [WPS Office](https://www.wps.cn/product/wpslinux) | 被操作的软件本身，需自行安装 | 专有软件 |
 
-这些依赖由安装脚本从 PyPI 下载，本仓库不包含它们的代码。
+前三项由安装脚本从 PyPI 下载，本仓库不包含它们的代码。
 
 **本项目自己写的部分**：多鼠标的任务池和调度、鼠标的绘制与跟随、画布定位、独立配置的安装方式，以及《太阳系》演示。
 
